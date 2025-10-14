@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Portal - Niagara College Toronto</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTIiIGZpbGw9IiMyMTgwNDMiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Im0xIDEyIDUgNUwxOSA0Ii8+Cjwvc3ZnPgo8L3N2Zz4K" alt="NCT Logo" class="login-logo">
+                <h1>Hackathon Portal</h1>
+                <p>Niagara College Toronto</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" class="form-control" required placeholder="your.email@nct.ca">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" required placeholder="Enter your password">
+                </div>
+                
+                <div class="form-group">
+                    <label for="role" class="form-label">Login as</label>
+                    <select id="role" class="form-control" required>
+                        <option value="">Select your role</option>
+                        <option value="student">Student</option>
+                        <option value="mentor">Mentor</option>
+                        <option value="judge">Judge</option>
+                        <option value="coordinator">Coordinator/Admin</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+            </form>
+            
+            <div class="login-footer">
+                <p>Demo Credentials - For Testing Only:</p>
+                <div class="demo-credentials">
+                    <h4 style="margin: 12px 0 8px 0; font-size: 14px; color: var(--color-primary);">Students:</h4>
+                    <span><strong>Alex Chen:</strong> alex.chen@student.nct.ca / alexc2025</span>
+                    <span><strong>Jashandeep Kaur:</strong> jashandeep.kaur@student.nct.ca / jkaur2025</span>
+                    <span><strong>Nehajeet Kaur:</strong> nehajeet.kaur@student.nct.ca / nkaur2025</span>
+                    <span><strong>Anmol Singh:</strong> anmol.singh@student.nct.ca / asingh2025</span>
+                    <span><strong>Sukhpal Singh:</strong> sukhpal.singh@student.nct.ca / ssingh2025</span>
+                    <span><strong>Ravi Ravi:</strong> ravi.ravi@student.nct.ca / rravi2025</span>
+                    <h4 style="margin: 12px 0 8px 0; font-size: 14px; color: var(--color-primary);">Other Roles:</h4>
+                    <span><strong>Mentor:</strong> sarah.johnson@nct.ca / mentor2025</span>
+                    <span><strong>Judge:</strong> m.rodriguez@nct.ca / judge2025</span>
+                    <span><strong>Admin:</strong> admin@nct.ca / admin2025</span>
+                </div>
+                <div style="margin-top: 16px; padding: 12px; background: var(--color-bg-4); border-radius: var(--radius-base); font-size: 12px; color: var(--color-error);">
+                    <strong>⚠️ Security Notice:</strong> These passwords are for demo purposes only. Never use such credentials in production!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="page">
+        <!-- Navigation Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTIiIGZpbGw9IiMyMTgwNDMiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Im0xIDEyIDUgNUwxOSA0Ii8+Cjwvc3ZnPgo8L3N2Zz4K" alt="NCT" class="header-logo">
+                <div>
+                    <h2>Hackathon Portal</h2>
+                    <span class="header-subtitle">Niagara College Toronto</span>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <button class="nav-btn" data-view="dashboard"><i class="fas fa-home"></i> Dashboard</button>
+                <button class="nav-btn" data-view="events"><i class="fas fa-calendar"></i> Events</button>
+                <button class="nav-btn" data-view="teams" id="teamsNavBtn"><i class="fas fa-users"></i> Teams</button>
+                <button class="nav-btn" data-view="projects" id="projectsNavBtn"><i class="fas fa-code"></i> Projects</button>
+                <button class="nav-btn" data-view="chat" id="chatNavBtn"><i class="fas fa-comments"></i> Chat</button>
+                <button class="nav-btn" data-view="feedback" id="feedbackNavBtn"><i class="fas fa-star"></i> Feedback</button>
+                <button class="nav-btn" data-view="judging" id="judgingNavBtn" style="display: none;"><i class="fas fa-gavel"></i> Judging</button>
+                <button class="nav-btn" data-view="analytics" id="analyticsNavBtn" style="display: none;"><i class="fas fa-chart-line"></i> Analytics</button>
+                <button class="nav-btn" data-view="leaderboard"><i class="fas fa-trophy"></i> Leaderboard</button>
+            </nav>
+            
+            <div class="header-right">
+                <div class="notifications">
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">Notifications</div>
+                        <div class="notification-list" id="notificationList"></div>
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <span class="user-name" id="userName">User Name</span>
+                        <span class="user-role" id="userRole">Role</span>
+                    </div>
+                    <button class="profile-btn" id="profileBtn">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <div class="profile-dropdown">
+                        <button class="profile-menu-item" data-view="profile">Profile Settings</button>
+                        <button class="profile-menu-item" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboardView" class="view active">
+                <div class="dashboard-header">
+                    <h1 id="dashboardTitle">Welcome to your Dashboard</h1>
+                    <p id="dashboardSubtitle">Manage your hackathon activities</p>
+                </div>
+                <div id="dashboardContent" class="dashboard-grid"></div>
+            </div>
+
+            <!-- Events View -->
+            <div id="eventsView" class="view">
+                <div class="view-header">
+                    <h1>Hackathon Events</h1>
+                    <button class="btn btn--primary" id="createEventBtn" style="display: none;">Create Event</button>
+                </div>
+                <div class="events-grid" id="eventsGrid"></div>
+            </div>
+
+            <!-- Teams View -->
+            <div id="teamsView" class="view">
+                <div class="view-header">
+                    <h1>Team Management</h1>
+                    <div class="view-actions">
+                        <button class="btn btn--secondary" id="findTeamBtn">Find Team</button>
+                        <button class="btn btn--primary" id="createTeamBtn">Create Team</button>
+                    </div>
+                </div>
+                <div id="teamsContent"></div>
+            </div>
+
+            <!-- Projects View -->
+            <div id="projectsView" class="view">
+                <div class="view-header">
+                    <h1>Projects</h1>
+                    <button class="btn btn--primary" id="submitProjectBtn">Submit Project</button>
+                </div>
+                <div id="projectsContent"></div>
+            </div>
+
+            <!-- Judging View -->
+            <div id="judgingView" class="view">
+                <div class="view-header">
+                    <h1>Project Evaluation</h1>
+                </div>
+                <div id="judgingContent"></div>
+            </div>
+
+            <!-- Analytics View -->
+            <div id="analyticsView" class="view">
+                <div class="view-header">
+                    <h1>Analytics &amp; Reports</h1>
+                </div>
+                <div id="analyticsContent"></div>
+            </div>
+
+            <!-- Leaderboard View -->
+            <div id="leaderboardView" class="view">
+                <div class="view-header">
+                    <h1>Leaderboard</h1>
+                    <div class="leaderboard-filters">
+                        <select id="leaderboardFilter" class="form-control">
+                            <option value="overall_points">Overall Points</option>
+                            <option value="hackathons_participated">Hackathons Participated</option>
+                            <option value="badges_earned">Badges Earned</option>
+                            <option value="mentor_rating">Mentor Rating</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="leaderboardContent"></div>
+            </div>
+
+            <!-- Chat View -->
+            <div id="chatView" class="view">
+                <div class="view-header">
+                    <h1>Chat &amp; Communication</h1>
+                </div>
+                <div id="chatContent"></div>
+            </div>
+
+            <!-- Feedback View -->
+            <div id="feedbackView" class="view">
+                <div class="view-header">
+                    <h1>Feedback &amp; Progress</h1>
+                    <div class="view-actions">
+                        <button class="btn btn--secondary" id="viewProgressBtn">View Progress</button>
+                        <button class="btn btn--primary" id="viewFeedbackBtn">View All Feedback</button>
+                    </div>
+                </div>
+                <div id="feedbackContent"></div>
+            </div>
+
+            <!-- Profile View -->
+            <div id="profileView" class="view">
+                <div class="view-header">
+                    <h1>Profile Settings</h1>
+                    <div class="view-actions">
+                        <button class="btn btn--primary" id="editProfileBtn">Edit Profile</button>
+                    </div>
+                </div>
+                <div id="profileContent"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">Modal content goes here</div>
+            <div class="modal-footer" id="modalFooter"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
